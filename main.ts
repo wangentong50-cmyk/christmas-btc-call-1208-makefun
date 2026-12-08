@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The call must name a price, a range and a confidence, or it is not a call.
+for (const required of ["$148,000", "range", "confidence 55%"]) {
+  if (!LINE.includes(required)) throw new Error(`call is missing ${required}`);
+}
+console.log("Call structure check passed: price, range, confidence present.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
